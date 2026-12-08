@@ -59,7 +59,7 @@ function TextArea({ label, value, onChange, placeholder, rows = 3, required = fa
 }
 
 function Panel({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <section className={`rounded-[1.35rem] border border-slate-200/80 bg-white p-5 shadow-[0_12px_36px_-28px_rgba(31,20,49,.38)] sm:p-6 ${className}`}>{children}</section>;
+  return <section className={`rounded-2xl border border-slate-200/70 bg-white p-5 shadow-[0_2px_10px_rgba(31,20,49,.035)] transition-shadow duration-200 hover:shadow-[0_10px_28px_-20px_rgba(31,20,49,.22)] sm:p-5 ${className}`}>{children}</section>;
 }
 
 function Tag({ children, tone = "slate" }: { children: ReactNode; tone?: "slate" | "green" | "amber" | "blue" | "rose" }) {
@@ -68,7 +68,7 @@ function Tag({ children, tone = "slate" }: { children: ReactNode; tone?: "slate"
 }
 
 function Stat({ label, value, helper }: { label: string; value: string | number; helper?: string }) {
-  return <Panel className="relative overflow-hidden"><span className="absolute right-5 top-5 h-2 w-2 rounded-full bg-teal-400" /><p className="text-xs font-bold text-slate-500">{label}</p><p className="mt-3 text-[1.7rem] font-black tracking-tight text-[#211535]">{value}</p>{helper && <p className="mt-1 text-[10px] text-slate-400">{helper}</p>}</Panel>;
+  return <Panel className="relative overflow-hidden"><span className="absolute inset-y-4 left-0 w-1 rounded-r-full bg-violet-400" /><p className="text-xs font-semibold text-slate-500">{label}</p><p className="mt-2 text-3xl font-extrabold tracking-tight text-[#211535]">{value}</p>{helper && <p className="mt-1 text-xs text-slate-400">{helper}</p>}</Panel>;
 }
 
 function statusTone(status: string): "slate" | "green" | "amber" | "blue" | "rose" {
@@ -301,7 +301,7 @@ export default function WorkspaceModule({ module }: { module: ModuleKey }) {
       </header>
 
       <div className="mx-auto max-w-7xl space-y-7 px-5 py-7 sm:px-8 sm:py-9 lg:px-10">
-        <div className="relative overflow-hidden rounded-[1.6rem] border border-violet-100 bg-gradient-to-br from-white via-white to-violet-50 p-6 shadow-[0_16px_42px_-34px_rgba(76,29,149,.45)] sm:p-7"><div className="pointer-events-none absolute -right-12 -top-20 h-52 w-52 rounded-full bg-teal-100/70 blur-2xl" /><div className="relative flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-violet-700">Welcome back, {account.displayName}</p><h2 className="mt-2 text-3xl font-black tracking-tight text-[#211535]">{meta.title}</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">{meta.description}</p></div><Tag tone="blue">Local prototype</Tag></div></div>
+        <div className="flex flex-col justify-between gap-4 border-b border-slate-200/80 pb-5 sm:flex-row sm:items-end"><div className="min-w-0"><p className="text-xs font-semibold text-slate-500">Good to see you, {account.displayName}</p><h2 className="mt-1 text-2xl font-extrabold tracking-tight text-[#211535] sm:text-[1.75rem]">{meta.title}</h2><p className="mt-1.5 max-w-2xl text-sm leading-6 text-slate-500">{meta.description}</p></div><Tag tone="blue">Demo workspace</Tag></div>
         {message && <div role="status" className="flex items-start justify-between gap-4 rounded-2xl border border-violet-200 bg-violet-50 px-4 py-3.5 text-sm text-violet-900 shadow-sm"><span>{message}</span><button aria-label="Dismiss message" onClick={() => setMessage("")} className="font-bold">×</button></div>}
 
         {module === "skills" && <>
