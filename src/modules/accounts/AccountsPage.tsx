@@ -76,7 +76,7 @@ function TextField({
         autoComplete={autoComplete}
         required={required}
         aria-invalid={Boolean(error)}
-        className={`w-full rounded-xl border bg-white px-3.5 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:ring-4 ${error ? "border-rose-400 focus:border-rose-500 focus:ring-rose-100" : "border-slate-200 focus:border-violet-500 focus:ring-violet-100"}`}
+        className={`w-full rounded-xl border bg-slate-50/70 px-3.5 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 ${error ? "border-rose-400 focus:border-rose-500 focus:ring-rose-100" : "border-slate-200 focus:border-violet-500 focus:ring-violet-100"}`}
       />
       {error && <p className="text-xs text-rose-600">{error}</p>}
     </div>
@@ -100,7 +100,7 @@ function SelectField({
   return (
     <div className="space-y-1.5">
       <label htmlFor={id} className="block text-sm font-semibold text-slate-700">{label} <span className="text-rose-600">*</span></label>
-      <select id={id} value={value} onChange={(event) => onChange(event.target.value)} aria-invalid={Boolean(error)} className={`w-full rounded-xl border bg-white px-3.5 py-3 text-sm outline-none focus:ring-4 ${error ? "border-rose-400 focus:ring-rose-100" : "border-slate-200 focus:border-violet-500 focus:ring-violet-100"}`}>
+      <select id={id} value={value} onChange={(event) => onChange(event.target.value)} aria-invalid={Boolean(error)} className={`w-full rounded-xl border bg-slate-50/70 px-3.5 py-3 text-sm text-slate-900 outline-none transition focus:bg-white focus:ring-4 ${error ? "border-rose-400 focus:ring-rose-100" : "border-slate-200 focus:border-violet-500 focus:ring-violet-100"}`}>
         <option value="">Choose {label.toLowerCase()}</option>
         {options.map((option) => <option value={option} key={option}>{option}</option>)}
       </select>
@@ -130,7 +130,7 @@ function MultiSelect({
       <legend className="text-sm font-semibold text-slate-700">{label} <span className="text-rose-600">*</span></legend>
       <div className="grid gap-2 sm:grid-cols-2">
         {options.map((option) => (
-          <label key={option} className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2.5 text-sm transition ${selected.includes(option) ? "border-violet-400 bg-violet-50 text-violet-900" : "border-slate-200 hover:border-violet-300"}`}>
+          <label key={option} className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2.5 text-sm transition duration-200 ${selected.includes(option) ? "border-violet-400 bg-violet-50 text-violet-900" : "border-slate-200 hover:border-violet-300"}`}>
             <input type="checkbox" checked={selected.includes(option)} onChange={() => toggle(option)} className="h-4 w-4 accent-violet-700" />
             {option}
           </label>
@@ -147,7 +147,7 @@ function Notice({ type, children }: { type: "success" | "error" | "info"; childr
     error: "border-rose-200 bg-rose-50 text-rose-800",
     info: "border-violet-200 bg-violet-50 text-violet-900",
   };
-  return <div role="status" aria-live="polite" className={`rounded-xl border p-3.5 text-sm leading-6 ${styles[type]}`}>{children}</div>;
+  return <div role="status" aria-live="polite" className={`rounded-2xl border p-4 text-sm leading-6 ${styles[type]}`}>{children}</div>;
 }
 
 export default function AccountsPage({ onAuthenticated }: { onAuthenticated?: (account: SheEarnAccount) => void }) {
@@ -305,18 +305,18 @@ export default function AccountsPage({ onAuthenticated }: { onAuthenticated?: (a
   const activeRoleName = currentAccount?.role === "woman" ? "Woman / Job Seeker" : currentAccount?.role === "employer" ? "Employer" : "Administrator";
 
   return (
-    <main className="min-h-screen bg-[#f7f6fb] px-4 py-8 text-slate-900 sm:px-6 lg:py-12">
-      <div className="mx-auto max-w-6xl">
+    <main className="relative min-h-screen overflow-hidden bg-[#f7f6fb] px-4 py-8 text-slate-900 sm:px-6 lg:py-12">
+      <div className="relative mx-auto max-w-6xl">
         <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <a href="/" className="flex items-center gap-3" aria-label="SheEarn home">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-violet-700 text-lg font-black text-white shadow-sm">S</span>
-            <span><span className="block text-xl font-extrabold tracking-tight">SheEarn</span><span className="block text-xs text-slate-500">Learn. Prove. Earn. Grow.</span></span>
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 to-teal-500 text-lg font-black text-white shadow-lg shadow-violet-200">S</span>
+            <span><span className="block text-xl font-extrabold tracking-tight text-[#211535]">SheEarn</span><span className="block text-[9px] font-bold uppercase tracking-[.18em] text-slate-400">Learn · Prove · Earn · Grow</span></span>
           </a>
-          <span className="rounded-full border border-violet-100 bg-white px-3 py-1.5 text-xs font-semibold text-violet-800">Account access</span>
+          <span className="rounded-full border border-violet-100 bg-white px-3.5 py-2 text-[10px] font-extrabold uppercase tracking-[.16em] text-violet-800 shadow-sm">Account access</span>
         </header>
 
-        <div className="grid items-start gap-7 lg:grid-cols-[0.78fr_1.22fr]">
-          <aside className="rounded-3xl bg-gradient-to-br from-violet-900 via-violet-800 to-indigo-900 p-7 text-white shadow-xl sm:p-9">
+        <div className="grid items-stretch gap-6 lg:grid-cols-[.78fr_1.22fr]">
+          <aside className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#2b1b40] via-violet-900 to-[#176e69] p-7 text-white shadow-[0_28px_70px_-34px_rgba(55,25,92,.6)] sm:p-9">
             <span className="inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold tracking-wide text-violet-100">GET STARTED</span>
             <h1 className="mt-6 text-3xl font-extrabold leading-tight sm:text-4xl">Your skills deserve an opportunity.</h1>
             <p className="mt-4 text-sm leading-6 text-violet-100">Create a SheEarn account to connect skills development with jobs, freelance projects, and career growth.</p>
@@ -328,7 +328,7 @@ export default function AccountsPage({ onAuthenticated }: { onAuthenticated?: (a
             <div className="mt-9 rounded-2xl border border-white/20 bg-white/10 p-4 text-sm leading-6 text-violet-50">Starting in Hawassa, Ethiopia. Built to help women turn practical skills into sustainable income.</div>
           </aside>
 
-          <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+          <section className="rounded-[2rem] border border-slate-200/80 bg-white p-5 shadow-[0_20px_60px_-42px_rgba(31,20,49,.42)] sm:p-8">
             {currentAccount && session ? (
               <div className="space-y-5">
                 <div><p className="text-sm font-semibold uppercase tracking-wider text-violet-700">Active demo session</p><h2 className="mt-1 text-2xl font-extrabold">You are signed in</h2><p className="mt-2 text-sm text-slate-500">The current browser session is associated with this SheEarn account.</p></div>
@@ -338,7 +338,7 @@ export default function AccountsPage({ onAuthenticated }: { onAuthenticated?: (a
                   <dl className="mt-3 grid gap-2 text-sm text-emerald-900 sm:grid-cols-2"><div><dt className="text-emerald-700">Account role</dt><dd className="font-semibold">{activeRoleName}</dd></div><div><dt className="text-emerald-700">Email</dt><dd className="font-semibold">{currentAccount.email}</dd></div><div><dt className="text-emerald-700">Account ID</dt><dd className="break-all font-semibold">{currentAccount.id}</dd></div><div><dt className="text-emerald-700">Account status</dt><dd className="font-semibold">{currentAccount.status.replaceAll("_", " ")}</dd></div></dl>
                 </div>
                 {currentAccount.role === "employer" && <Notice type="info">Your employer profile is awaiting verification. You can continue exploring the demo, but real opportunity publishing should be enabled only after verification.</Notice>}
-                <div className="flex flex-wrap gap-3"><button type="button" onClick={() => { if (onAuthenticated) onAuthenticated(currentAccount); else window.location.assign("/dashboard"); }} className="rounded-xl bg-violet-700 px-5 py-3 text-sm font-bold text-white hover:bg-violet-800">Continue to workspace</button><button type="button" onClick={handleLogout} className="rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">Log out</button></div>
+                <div className="flex flex-wrap gap-3"><button type="button" onClick={() => { if (onAuthenticated) onAuthenticated(currentAccount); else window.location.assign("/dashboard"); }} className="rounded-xl bg-violet-700 px-5 py-3 text-sm font-extrabold text-white shadow-sm shadow-violet-200 transition hover:-translate-y-0.5 hover:bg-violet-800">Continue to workspace</button><button type="button" onClick={handleLogout} className="rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-700 shadow-sm transition hover:border-violet-200 hover:bg-violet-50">Log out</button></div>
               </div>
             ) : (
               <>
