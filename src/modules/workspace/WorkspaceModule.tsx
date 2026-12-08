@@ -284,10 +284,10 @@ export default function WorkspaceModule({ module }: { module: ModuleKey }) {
         <div><p className="text-lg font-extrabold tracking-tight">SheEarn</p><p className="text-[9px] font-bold uppercase tracking-[0.18em] text-violet-200">Learn · Prove · Earn · Grow</p></div>
       </Link>
       <div className="px-5 pb-3 pt-6 text-[9px] font-extrabold uppercase tracking-[0.22em] text-violet-200/55">Workspace</div>
-      <Link href="/dashboard" className="mx-3 mb-3 flex min-w-max items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-200 transition hover:bg-white/10 hover:text-white"><Icon>⌂</Icon><span>Overview</span></Link>
+      <Link href="/dashboard" className="mx-3 mb-3 flex min-w-max items-center gap-3 rounded-xl bg-white/[.06] px-3 py-2.5 text-sm font-bold text-white shadow-sm shadow-black/10 transition hover:bg-white/10"><Icon>⌂</Icon><span>Overview</span></Link>
       <div className="px-5 pb-3 pt-2 text-[9px] font-extrabold uppercase tracking-[0.22em] text-violet-200/55">Modules</div>
       <nav className="flex gap-1 overflow-x-auto px-3 pb-4 lg:flex-col lg:overflow-visible">
-        {NAV.map((item, index) => <Link key={item.id} href={item.href} aria-current={item.id === module ? "page" : undefined} className={`flex min-w-max items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition ${item.id === module ? "bg-violet-600 text-white shadow-md shadow-violet-950/30" : "text-slate-300 hover:bg-white/10 hover:text-white"}`}>
+        {NAV.map((item, index) => <Link key={item.id} href={item.href} aria-current={item.id === module ? "page" : undefined} className={`group flex min-w-max items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition duration-200 ${item.id === module ? "bg-violet-600 text-white shadow-md shadow-violet-950/30" : "text-violet-100/70 hover:bg-white/[.08] hover:text-white"}`}>
           <Icon>{item.icon}</Icon><span className="font-medium">{item.label}</span>
         </Link>)}
       </nav>
